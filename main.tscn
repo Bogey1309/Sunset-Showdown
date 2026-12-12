@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://b4mwisgtdiag3"]
+
+[ext_resource type="Script" uid="uid://c1bosuc5ts7fo" path="res://main.gd" id="1_ig7tw"]
+
+[node name="Control" type="Control" unique_id=90013725]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -3.0
+offset_right = -4.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="AmmoLabel" type="Label" parent="." unique_id=651568770]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 4.0
+offset_right = 323.0
+offset_bottom = 112.0
+text = "Ammo: 1"
+
+[node name="EnemyAmmoLabel" type="Label" parent="." unique_id=223056010]
+layout_mode = 0
+offset_left = 403.0
+offset_top = 5.0
+offset_right = 527.0
+offset_bottom = 28.0
+text = "Enemy ammo: 1"
+
+[node name="ResultLabel" type="Label" parent="." unique_id=1650097048]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 69.0
+offset_right = 548.0
+offset_bottom = 92.0
+text = "Pick a move"
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=50864071]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 46.0
+offset_right = 489.0
+offset_bottom = 189.0
+columns = 4
+
+[node name="ReloadButton" type="Button" parent="GridContainer" unique_id=641753007]
+layout_mode = 2
+text = "Reload"
+
+[node name="SingleButton" type="Button" parent="GridContainer" unique_id=569497284]
+layout_mode = 2
+text = "Single Shot
+"
+
+[node name="DoubleButton" type="Button" parent="GridContainer" unique_id=235203787]
+layout_mode = 2
+text = "Double Shot"
+
+[node name="HeadButton" type="Button" parent="GridContainer" unique_id=1417024708]
+layout_mode = 2
+text = "Headshot"
+
+[node name="BazookaButton" type="Button" parent="GridContainer" unique_id=46877442]
+layout_mode = 2
+text = "Bazooka"
+
+[node name="SingleShieldButton" type="Button" parent="GridContainer" unique_id=1374816048]
+layout_mode = 2
+text = "Single Shield"
+
+[node name="DoubleShieldButton" type="Button" parent="GridContainer" unique_id=1067251991]
+layout_mode = 2
+text = "Double Shield
+"
+
+[node name="HeadShieldButton" type="Button" parent="GridContainer" unique_id=2004895188]
+layout_mode = 2
+text = "Headshield
+"
+
+[connection signal="pressed" from="GridContainer/ReloadButton" to="." method="_on_reload_button_pressed"]
+[connection signal="pressed" from="GridContainer/SingleButton" to="." method="_on_single_button_pressed"]
+[connection signal="pressed" from="GridContainer/DoubleButton" to="." method="_on_double_button_pressed"]
+[connection signal="pressed" from="GridContainer/HeadButton" to="." method="_on_head_button_pressed"]
+[connection signal="pressed" from="GridContainer/BazookaButton" to="." method="_on_bazooka_button_pressed"]
+[connection signal="pressed" from="GridContainer/SingleShieldButton" to="." method="_on_single_shield_button_pressed"]
+[connection signal="pressed" from="GridContainer/DoubleShieldButton" to="." method="_on_double_shield_button_pressed"]
+[connection signal="pressed" from="GridContainer/HeadShieldButton" to="." method="_on_head_shield_button_pressed"]
