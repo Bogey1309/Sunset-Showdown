@@ -2,15 +2,20 @@ extends Control
 
 var ammo = 1
 var enemy_ammo = 1
+var your_wins = 0       
+var enemy_wins = 0      
+var match_over = false  
 
 func _ready():
+	$RestartButton.visible = false  
 	update_labels()
 
 func update_labels():
 	$AmmoLabel.text = "Your ammo: " + str(ammo)
 	$EnemyAmmoLabel.text = "Enemy ammo: " + str(enemy_ammo)
+	$ScoreLabel.text = "You " + str(your_wins) + " - " + str(enemy_wins) + " Enemy"  
 
-# hwo much ammo each shot costs
+# how much ammo each action costs
 func get_cost(action):
 	if action == "single":
 		return 1
@@ -22,7 +27,7 @@ func get_cost(action):
 		return 5
 	return 0
 
-# returns true if the attack hits (the defence dont block it)
+# this should return as true if the attack hits (the guys defence doesnt block it)
 func is_hit(attack, defence):
 	if attack == "single" and defence != "single_shield":
 		return true
@@ -34,7 +39,7 @@ func is_hit(attack, defence):
 		return true
 	return false
 
-# the enemy guy picks a random move he can use
+# the enemy dude picks a random move he can afford
 func get_enemy_action():
 	var options = ["reload", "single_shield", "double_shield", "head_shield"]
 	if enemy_ammo >= 1:
@@ -47,10 +52,13 @@ func get_enemy_action():
 		options.append("bazooka")
 	return options.pick_random()
 
-# ts runs every time i press any action button
+
 func play_round(action):
+	if match_over:  
+		return 
+
 	if get_cost(action) > ammo:
-		$ResultLabel.text = "Not enough ammo!"
+		$ResultLabel.text = "Aw Naw! Not enough ammo!"
 		return
 
 	var enemy_action = get_enemy_action()
@@ -65,18 +73,44 @@ func play_round(action):
 		enemy_ammo += 1
 	enemy_ammo -= get_cost(enemy_action)
 
+
 	var text = "You: " + action + "  |  Enemy: " + enemy_action
 	if you_dead and enemy_dead:
-		text += "\nBoth hit! Round continues."
+		text += "\nBoth got hit! Round continues."
 	elif you_dead:
-		text += "\nYou died!"
+		text += "\nYou ded!"
+		enemy_wins += 1  
 		ammo = 1
 		enemy_ammo = 1
 	elif enemy_dead:
-		text += "\nEnemy died!"
+		text += "\nEnemy ded!"
+		your_wins += 1  # just added
 		ammo = 1
 		enemy_ammo = 1
+
+	#  check if someone won the match (hopefully its me lmao)
+	if your_wins >= 2:
+		text += "\nYOU WIN THE MATCH!"
+		match_over = true
+	elif enemy_wins >= 2:
+		text += "\nYOU LOSE THE MATCH!"
+		match_over = true
+
+	if match_over:
+		$RestartButton.visible = true
+
 	$ResultLabel.text = text
+	update_labels()
+
+# ts runs when you press the play again button
+func _on_restart_button_pressed():
+	ammo = 1
+	enemy_ammo = 1
+	your_wins = 0
+	enemy_wins = 0
+	match_over = false
+	$RestartButton.visible = false
+	$ResultLabel.text = "Pick a move"
 	update_labels()
 
 func _on_reload_button_pressed():
@@ -96,6 +130,7 @@ func _on_bazooka_button_pressed():
 
 func _on_single_shield_button_pressed():
 	play_round("single_shield")
+
 
 func _on_double_shield_button_pressed():
 	play_round("double_shield")
