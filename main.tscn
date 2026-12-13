@@ -34,6 +34,10 @@ scale = Vector2(4, 4)
 texture = ExtResource("4")
 offset = Vector2(0, -24)
 
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -10.0
+
 [node name="YouSound" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
 
