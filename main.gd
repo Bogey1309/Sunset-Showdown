@@ -54,6 +54,12 @@ func _ready():
 	%RestartButton.visible = false
 	update_labels()
 
+	# background music, loops forever
+	var music = load("res://sounds/music.ogg")
+	music.loop = true
+	%Music.stream = music
+	%Music.play()
+
 
 func make_box(color):
 	var box = StyleBoxFlat.new()
