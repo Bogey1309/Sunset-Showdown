@@ -295,6 +295,12 @@ func play_round(action):
 	%EnemyMoveLabel.text = nice_name(enemy_action)
 	%YouSprite.texture = get_picture("you", action)
 	%EnemySprite.texture = get_picture("enemy", enemy_action)
+	# sounds for both moves
+	%YouSound.stream = load("res://sounds/" + action + ".wav")
+	%YouSound.play()
+	%EnemySound.stream = load("res://sounds/" + enemy_action + ".wav")
+	%EnemySound.play()
+
 	if is_attack(action):
 		recoil(%YouSprite, you_start, 1)
 	if is_attack(enemy_action):
